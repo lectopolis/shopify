@@ -12,11 +12,12 @@
 
   {{- 'component-card.css' | asset_url | stylesheet_tag }}
   {{- 'component-complementary-products.css' | asset_url | stylesheet_tag }}
+  {%- comment -%}Lectópolis: los estilos que definen el diseño de la ficha se cargan antes de pintar para evitar saltos (CLS); el resto sigue diferido.{%- endcomment -%}
 
-  <link rel="stylesheet" href="{{ 'section-main-product.css' | asset_url }}" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="{{ 'component-accordion.css' | asset_url }}" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="{{ 'component-slider.css' | asset_url }}" media="print" onload="this.media='all'">
+  {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+  {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
+  {{ 'component-price.css' | asset_url | stylesheet_tag }}
+  {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   <link rel="stylesheet" href="{{ 'component-rating.css' | asset_url }}" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="{{ 'component-deferred-media.css' | asset_url }}" media="print" onload="this.media='all'">
   <noscript>
@@ -29,7 +30,7 @@
   </noscript>
 
   {% unless product.has_only_default_variant %}
-    <link rel="stylesheet" href="{{ 'component-product-variant-picker.css' | asset_url }}" media="print" onload="this.media='all'">
+    {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="{{ 'component-swatch-input.css' | asset_url }}" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="{{ 'component-swatch.css' | asset_url }}" media="print" onload="this.media='all'">
   {% endunless %}
