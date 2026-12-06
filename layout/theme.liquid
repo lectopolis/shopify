@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="{{ canonical_url }}">
   {% if current_tags or current_page > 1 %}<meta name="robots" content="noindex, follow">{% endif %}
-  <title>{% if request.page_type == 'index' %}Lectópolis | Libros, encuentros e historias{% else %}{{ page_title | escape }} | Lectópolis{% endif %}</title>
-  {% render 'lectopolis-seo' %}
-  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  {%- capture seo_title -%}{% render 'lectopolis-seo-title' %}{%- endcapture -%}
+  <title>{{ seo_title | escape }}</title>
+  {% render 'lectopolis-seo', seo_title: seo_title %}
   <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
   {% liquid
     assign scheme_classes = ''
@@ -228,10 +228,10 @@
     {% endstyle %}
   {{ 'base.css' | asset_url | stylesheet_tag }}
   {{ 'lectopolis.css' | asset_url | stylesheet_tag }}
+  {{ 'lectopolis-editorial.css' | asset_url | stylesheet_tag }}
   {% if request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'search' %}
     {{ 'lectopolis-shopping.css' | asset_url | stylesheet_tag }}
   {% endif %}
-  {{ 'lectopolis-editorial.css' | asset_url | stylesheet_tag }}
   {%- comment -%}El carrito lateral y la búsqueda predictiva no se ven al cargar: sus estilos se cargan sin bloquear el primer pintado.{%- endcomment -%}
   {%- capture deferred_css -%}
     {%- if settings.cart_type == 'drawer' -%}component-cart-drawer.css,component-cart.css,component-cart-items.css,component-totals.css,component-price.css,component-discounts.css{%- endif -%}

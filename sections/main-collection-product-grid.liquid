@@ -47,33 +47,16 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
+    "inLanguage": {{ request.locale.iso_code | json }},
     "name": {{ collection.title | json }},
     "description": {{ collection.description | strip_html | truncate: 300 | json }},
-    "url": {{ request.origin | append: collection.url | json }},
-    "numberOfItems": {{ collection.all_products_count }},
+    "url": {{ canonical_url | json }}
     {%- if collection.image != blank -%}
-    "image": {
+    ,"image": {
       "@type": "ImageObject",
       "url": {{ collection.image | image_url: width: 1200 | prepend: 'https:' | json }}
-    },
-    {%- endif -%}
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Inicio",
-          "item": {{ request.origin | json }}
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": {{ collection.title | json }},
-          "item": {{ request.origin | append: collection.url | json }}
-        }
-      ]
     }
+    {%- endif -%}
   }
   </script>
 {%- endif -%}

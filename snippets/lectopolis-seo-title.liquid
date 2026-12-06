@@ -1,0 +1,16 @@
+{%- liquid
+  assign title = page_title
+  if request.page_type == 'product'
+    assign title = title | remove: ' | Ícaro Libros' | remove: ' | Icaro Libros' | strip
+    assign title = title | default: product.title
+  elsif request.page_type == 'collection' and collection.handle == 'all'
+    assign title = 'Todos los libros'
+  endif
+
+  if request.page_type == 'index'
+    echo 'Librería Lectópolis | Libros nuevos y leídos en Colombia'
+  else
+    echo title
+    echo ' | Librería Lectópolis'
+  endif
+-%}
