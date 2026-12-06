@@ -3,24 +3,23 @@
 {%- liquid
   assign slides = section.blocks | where: 'type', 'slide'
   assign slide_count = 0
-  for block in slides
-    if block.settings.image != blank
-      assign slide_count = slide_count | plus: 1
-    endif
-  endfor
   assign first_ratio = 2.0
-  for block in slides
-    if block.settings.image != blank
-      assign first_ratio = block.settings.image.aspect_ratio
-      break
-    endif
-  endfor
   assign mobile_ratio = 1.6
   for block in slides
-    if block.settings.image != blank
-      assign mobile_ratio = block.settings.mobile_image.aspect_ratio | default: first_ratio
-      break
+    assign theme_banner = block.settings.theme_banner | default: 'none'
+    if block.settings.image == blank and theme_banner == 'none'
+      continue
     endif
+    if slide_count == 0
+      if block.settings.image != blank
+        assign first_ratio = block.settings.image.aspect_ratio
+        assign mobile_ratio = block.settings.mobile_image.aspect_ratio | default: first_ratio
+      else
+        assign first_ratio = 3.0
+        assign mobile_ratio = 1.25
+      endif
+    endif
+    assign slide_count = slide_count | plus: 1
   endfor
   assign default_alt = 'Selección de la librería Lectópolis'
 -%}
@@ -38,7 +37,8 @@
     {%- if slide_count > 0 -%}
       {%- assign index = 0 -%}
       {%- for block in slides -%}
-        {%- if block.settings.image == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign theme_banner = block.settings.theme_banner | default: 'none' -%}
+        {%- if block.settings.image == blank and theme_banner == 'none' -%}{%- continue -%}{%- endif -%}
         {%- liquid
           assign alt = block.settings.image.alt | default: block.settings.alt | default: default_alt
           if block.settings.alt != blank
@@ -60,13 +60,20 @@
         >
           {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" class="lp-flip__link"{% unless is_first %} tabindex="-1"{% endunless %}>{%- endif -%}
           <picture>
-            {%- if block.settings.mobile_image != blank -%}
-              <source media="(max-width: 749px)" srcset="{{ block.settings.mobile_image | image_url: width: 500 }} 500w, {{ block.settings.mobile_image | image_url: width: 750 }} 750w, {{ block.settings.mobile_image | image_url: width: 1100 }} 1100w" sizes="100vw">
-            {%- endif -%}
-            {%- if is_first -%}
-              {{ block.settings.image | image_url: width: 2400 | image_tag: widths: '750,1100,1600,2000,2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: alt, class: 'lp-flip__img' }}
+            {%- if block.settings.image == blank -%}
+              {%- assign desktop_asset = theme_banner | append: '-escritorio.webp' -%}
+              {%- assign mobile_asset = theme_banner | append: '-movil.webp' -%}
+              <source media="(max-width: 749px)" srcset="{{ mobile_asset | asset_url }}">
+              <img class="lp-flip__img" src="{{ desktop_asset | asset_url }}" width="2172" height="724" alt="{{ alt | escape }}" {% if is_first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
             {%- else -%}
-              {{ block.settings.image | image_url: width: 2400 | image_tag: widths: '750,1100,1600,2000,2400', sizes: '100vw', loading: 'lazy', alt: alt, class: 'lp-flip__img' }}
+              {%- if block.settings.mobile_image != blank -%}
+                <source media="(max-width: 749px)" srcset="{{ block.settings.mobile_image | image_url: width: 500 }} 500w, {{ block.settings.mobile_image | image_url: width: 750 }} 750w, {{ block.settings.mobile_image | image_url: width: 1100 }} 1100w" sizes="100vw">
+              {%- endif -%}
+              {%- if is_first -%}
+                {{ block.settings.image | image_url: width: 2400 | image_tag: widths: '750,1100,1600,2000,2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: alt, class: 'lp-flip__img' }}
+              {%- else -%}
+                {{ block.settings.image | image_url: width: 2400 | image_tag: widths: '750,1100,1600,2000,2400', sizes: '100vw', loading: 'lazy', alt: alt, class: 'lp-flip__img' }}
+              {%- endif -%}
             {%- endif -%}
           </picture>
           {%- if block.settings.link != blank -%}</a>{%- endif -%}
@@ -148,6 +155,19 @@
       "limit": 8,
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Imagen (escritorio)" },
+        {
+          "type": "select",
+          "id": "theme_banner",
+          "label": "Banner navideño del tema",
+          "info": "Se muestra cuando no se selecciona una imagen de escritorio.",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "Ninguno" },
+            { "value": "lectopolis-navidad-saludo", "label": "Feliz Navidad" },
+            { "value": "lectopolis-navidad-descuento", "label": "15% de descuento" },
+            { "value": "lectopolis-navidad-regalos", "label": "Regala un libro" }
+          ]
+        },
         { "type": "image_picker", "id": "mobile_image", "label": "Imagen para móvil (opcional)", "info": "Usa la misma proporción en todos los banners de móvil." },
         { "type": "url", "id": "link", "label": "Enlace" },
         { "type": "text", "id": "alt", "label": "Texto alternativo", "info": "Describe lo que dice el banner para lectores de pantalla y buscadores." }
