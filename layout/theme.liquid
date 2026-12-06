@@ -9,7 +9,6 @@
   {%- capture seo_title -%}{% render 'lectopolis-seo-title' %}{%- endcapture -%}
   <title>{{ seo_title | escape }}</title>
   {% render 'lectopolis-seo', seo_title: seo_title %}
-  <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
   {% liquid
     assign scheme_classes = ''
     assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'

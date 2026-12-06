@@ -169,3 +169,9 @@ body.lp-store{background:var(--lp-paper);color:var(--lp-ink)}
 @keyframes lp-ship-grow{from{transform:scaleX(0)}}
 @keyframes lp-ship-shine{from{background-position:150% 0}to{background-position:-50% 0}}
 @media(prefers-reduced-motion:reduce){.lp-ship__track>span,.lp-ship__track>span:after{animation:none}}
+/* Estabilidad de diseño: el cambio de fuente no debe mover la página (CLS). */
+.lp-announcement{height:35px;min-height:0;line-height:21px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:700px){.lp-announcement{height:35px;padding:8px 10px;line-height:19px}}
+.lp-store .breadcrumbs__list{flex-wrap:nowrap;min-width:0}
+.lp-store .breadcrumbs__item{flex-shrink:0;white-space:nowrap}
+.lp-store .breadcrumbs__item--current{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}

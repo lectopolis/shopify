@@ -26,9 +26,14 @@
 {% endcomment %}
 
 {%- liquid
+  assign priority = 'auto'
   unless lazy_load == false
     assign lazy = 'lazy'
   endunless
+  # Lectópolis: la portada principal es el LCP de la ficha; se pide con prioridad alta.
+  if lazy_load == false
+    assign priority = 'high'
+  endif
 
   assign desktop_columns = 1
   if desktop_layout == 'columns' and media_count > 1
@@ -84,6 +89,7 @@
         | image_tag:
           class: image_class,
           loading: lazy,
+          fetchpriority: priority,
           sizes: sizes,
           widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946'
       }}
