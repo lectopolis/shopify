@@ -73,3 +73,13 @@ Los estilos propios usan las fuentes elegidas en **Configuración del tema → T
 
 - Inicio (secciones de colección destacada): opción **Ocultar libros agotados**, activada por defecto. Solo se muestran libros con existencia; si una colección no tiene ninguno, la sección no aparece. Se buscan entre los primeros 50 libros de la colección según su orden en Shopify.
 - Páginas de colección/categoría: los libros con existencia aparecen primero y los agotados al final, dentro de cada página del listado. Para que los agotados queden al final de toda la colección (en todas las páginas) hace falta ordenar la colección en Shopify o una app de ordenamiento por inventario.
+
+## Velocidad medida (diciembre 2026)
+
+Medición de laboratorio en Edge sin interfaz con condiciones tipo PageSpeed móvil (4G lenta: 150 ms de latencia, 1,6 Mbps; CPU ×4), entrando directo a `lectopolis.co`:
+
+- Inicio: LCP 1,3–2,4 s, CLS 0,04. El servidor de Shopify genera las páginas en 11–34 ms.
+- Colección: LCP 2,7–4,9 s, CLS 0,13 (salto de 76 px al cargar tarde los estilos de filtros y salto por el cambio de fuente).
+- Ficha de libro: LCP 4,4–5,5 s, CLS 0,12. La portada tenía prioridad media, se descargaba dos veces (la copia original para la ventana de zoom) y competía con Roboto Serif (193 KB normal + 223 KB negrita) y con los botones de pago rápido (PayPal y wallets, unos 185 KB de JavaScript).
+
+Correcciones: portada principal con `fetchpriority="high"`; ventana de zoom fuera del render hasta abrirse; estilos de filtros sin diferir; barra de anuncios con altura fija y ruta de navegación en una línea, para que el cambio de fuente no mueva la página; retirado un `preconnect` a un dominio de fuentes que no se usa. Sin Roboto Serif el CLS de la ficha baja a 0.
