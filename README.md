@@ -68,3 +68,8 @@ El catálogo y la búsqueda muestran cuatro columnas en escritorio y dos en móv
 ## Tipografía
 
 Los estilos propios usan las fuentes elegidas en **Configuración del tema → Tipografía** (`--font-heading-family` en titulares y `--font-body-family` en el resto). Se carga también la variante negrita de la fuente de titulares. Las palabras destacadas en cursiva conservan Georgia.
+
+## Libros agotados
+
+- Inicio (secciones de colección destacada): opción **Ocultar libros agotados**, activada por defecto. Solo se muestran libros con existencia; si una colección no tiene ninguno, la sección no aparece. Se buscan entre los primeros 50 libros de la colección según su orden en Shopify.
+- Páginas de colección/categoría: los libros con existencia aparecen primero y los agotados al final, dentro de cada página del listado. Para que los agotados queden al final de toda la colección (en todas las páginas) hace falta ordenar la colección en Shopify o una app de ordenamiento por inventario.
