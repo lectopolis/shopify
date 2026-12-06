@@ -179,7 +179,17 @@
               "
             >
               {% assign skip_card_product_styles = false %}
-              {%- for product in collection.products -%}
+              {%- comment -%}Lectópolis: libros con existencia primero, agotados al final (dentro de cada página).{%- endcomment -%}
+              {%- liquid
+                assign lp_in_stock = collection.products | where: 'available', true
+                assign lp_sold_out = collection.products | where: 'available', false
+                assign lp_products = lp_in_stock | concat: lp_sold_out
+                assign lp_total = lp_in_stock.size | plus: lp_sold_out.size
+                if lp_total != collection.products.size
+                  assign lp_products = collection.products
+                endif
+              -%}
+              {%- for product in lp_products -%}
                 {% assign lazy_load = false %}
                 {%- if forloop.index > 2 -%}
                   {%- assign lazy_load = true -%}

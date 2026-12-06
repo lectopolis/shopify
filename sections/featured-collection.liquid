@@ -65,10 +65,33 @@
 {%- endstyle -%}
 
 {%- liquid
-  assign products_to_display = section.settings.collection.all_products_count
+  # Prioriza los libros disponibles antes de aplicar el límite de la sección.
+  assign lp_pool = section.settings.collection.products
+  assign lp_in_stock = lp_pool | where: 'available', true
+  assign lp_sold_out = lp_pool | where: 'available', false
+  assign lp_total = lp_in_stock.size | plus: lp_sold_out.size
+  if section.settings.hide_sold_out
+    assign lp_products = lp_in_stock
+  else
+    assign lp_products = lp_in_stock | concat: lp_sold_out
+  endif
+  if lp_total != lp_pool.size and section.settings.hide_sold_out == false
+    assign lp_products = lp_pool
+  endif
+  assign lp_hide_section = false
+  if section.settings.collection != blank and lp_products.size == 0
+    assign lp_hide_section = true
+  endif
 
-  if section.settings.collection.all_products_count > section.settings.products_to_show
+  assign products_to_display = section.settings.collection.all_products_count
+  if section.settings.collection != blank
+    assign products_to_display = lp_products.size
+  endif
+
+  if products_to_display > section.settings.products_to_show
     assign products_to_display = section.settings.products_to_show
+    assign more_in_collection = true
+  elsif section.settings.collection.all_products_count > lp_products.size
     assign more_in_collection = true
   endif
 
@@ -84,6 +107,7 @@
   endif
 -%}
 
+{%- unless lp_hide_section -%}
 <div
   class="lp-featured-books color-{{ section.settings.color_scheme }} isolate gradient"
 >
@@ -128,7 +152,7 @@
           assign desktop_image_width = settings.page_width | minus: desktop_gaps | divided_by: desktop_columns
         -%}
         {% assign skip_card_product_styles = false %}
-        {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+        {%- for product in lp_products limit: section.settings.products_to_show -%}
           {%- liquid
             assign cover_width_factor = 1
             if product.featured_media
@@ -240,6 +264,7 @@
     {%- endif -%}
   </div>
 </div>
+{%- endunless -%}
 
 {% schema %}
 {
@@ -344,6 +369,13 @@
       "step": 1,
       "default": 4,
       "label": "t:sections.featured-collection.settings.products_to_show.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_sold_out",
+      "label": "Ocultar libros agotados",
+      "info": "Muestra solo libros con existencia. Si la colección no tiene libros disponibles, la sección se oculta.",
+      "default": false
     },
     {
       "type": "range",
