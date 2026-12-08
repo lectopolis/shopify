@@ -304,5 +304,6 @@
     </script>
   {% if settings.predictive_search_enabled %}<script src="{{ 'predictive-search.js' | asset_url }}" defer></script>{% endif %}
   {% if settings.cart_type == 'drawer' %}<script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>{% endif %}
+  {% render 'lectopolis-seasonal', part: 'snow' %}
 </body>
 </html>

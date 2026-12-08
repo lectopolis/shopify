@@ -83,3 +83,10 @@ Medición de laboratorio en Edge sin interfaz con condiciones tipo PageSpeed mó
 - Ficha de libro: LCP 4,4–5,5 s, CLS 0,12. La portada tenía prioridad media, se descargaba dos veces (la copia original para la ventana de zoom) y competía con Roboto Serif (193 KB normal + 223 KB negrita) y con los botones de pago rápido (PayPal y wallets, unos 185 KB de JavaScript).
 
 Correcciones: portada principal con `fetchpriority="high"`; ventana de zoom fuera del render hasta abrirse; estilos de filtros sin diferir; barra de anuncios con altura fija y ruta de navegación en una línea, para que el cambio de fuente no mueva la página; retirado un `preconnect` a un dominio de fuentes que no se usa. Sin Roboto Serif el CLS de la ficha baja a 0.
+
+## Temporada navideña (luces y nieve)
+
+- Luces de colores sobre la barra de anuncios y nieve suave en toda la página (`snippets/lectopolis-seasonal.liquid`, `assets/lectopolis-seasonal.js`, estilos al final de `assets/lectopolis.css`).
+- Se controla en **Configuración del tema → Temporada navideña**: activar/desactivar, fecha de inicio, fecha de fin, luces, nieve y cantidad de nieve.
+- Se apaga sola: desde la **fecha de fin** (por defecto `2027-01-01`, hora de Colombia) ya no se muestra, aunque la página esté en caché (el script vuelve a revisar la fecha en el navegador).
+- No afecta la velocidad: la nieve arranca después de cargar la página, se pausa con la pestaña oculta y se omite si el usuario pidió reducir el movimiento.

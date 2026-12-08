@@ -1476,5 +1476,61 @@
         "default": 200000
       }
     ]
+  },
+  {
+    "name": "Temporada navideña",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Luces de colores en la barra de anuncios y nieve suave. Se muestra desde la fecha de inicio y se apaga sola el día de la fecha de fin (hora de Colombia)."
+      },
+      {
+        "type": "checkbox",
+        "id": "seasonal_enabled",
+        "label": "Activar efecto navideño",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "seasonal_start",
+        "label": "Fecha de inicio (AAAA-MM-DD)",
+        "default": "2026-12-01"
+      },
+      {
+        "type": "text",
+        "id": "seasonal_end",
+        "label": "Se apaga el día (AAAA-MM-DD)",
+        "default": "2027-01-01",
+        "info": "Desde este día ya no se muestra. Déjalo vacío para que no se apague solo."
+      },
+      {
+        "type": "checkbox",
+        "id": "seasonal_lights",
+        "label": "Luces en la barra de anuncios",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "seasonal_snow",
+        "label": "Nieve",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "seasonal_snow_density",
+        "label": "Cantidad de nieve",
+        "options": [
+          {
+            "value": "soft",
+            "label": "Suave"
+          },
+          {
+            "value": "more",
+            "label": "Más nieve"
+          }
+        ],
+        "default": "soft"
+      }
+    ]
   }
 ]
