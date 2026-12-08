@@ -177,8 +177,9 @@ body.lp-store{background:var(--lp-paper);color:var(--lp-ink)}
 .lp-store .breadcrumbs__item--current{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* Temporada navideña: luces en la barra de anuncios (lectopolis-seasonal) */
 .lp-announcement{position:relative}
-.lp-announcement__text{position:relative;z-index:2;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top;padding:0 14px;background:inherit;border-radius:99px}
-.lp-announcement .lp-lights{position:absolute;color:inherit;inset:0 0 auto;height:22px;display:flex;justify-content:space-between;padding:0 6px;pointer-events:none;overflow:hidden;z-index:1}
+.lp-announcement__text{position:relative;z-index:1;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.lp-announcement:has(.lp-lights){box-sizing:border-box;height:50px;padding-top:22px;padding-bottom:6px}
+.lp-announcement .lp-lights{position:absolute;color:inherit;inset:0 0 auto;height:22px;display:flex;justify-content:space-between;padding:0 6px;pointer-events:none;overflow:hidden;z-index:2}
 .lp-lights__wire{position:absolute;inset:0 0 auto;width:100%;height:14px;fill:none;stroke:#3a3f45;stroke-width:1.4;vector-effect:non-scaling-stroke}
 .lp-lights i{position:relative;flex:0 0 auto;width:7px;height:11px;margin-top:5px;border-radius:50% 50% 45% 45%/40% 40% 60% 60%;background:var(--c,#22b2db);box-shadow:0 0 6px 1px var(--c,#22b2db);opacity:.95;animation:lp-twinkle 2.4s ease-in-out infinite;animation-delay:calc(var(--d,0) * -1s)}
 .lp-lights i:before{content:'';position:absolute;top:-3px;left:1.5px;width:4px;height:3px;border-radius:1px;background:#5c636b}
@@ -190,7 +191,7 @@ body.lp-store{background:var(--lp-paper);color:var(--lp-ink)}
 .lp-lights i:nth-child(odd){margin-top:6px}
 .lp-lights i:nth-child(3n){margin-top:4px}
 @keyframes lp-twinkle{0%,100%{opacity:.95;filter:brightness(1)}50%{opacity:.35;filter:brightness(.6)}}
-@media(max-width:700px){.lp-lights i:nth-child(n+25){display:none}.lp-announcement__text{padding:0 8px}}
+@media(max-width:700px){.lp-lights i:nth-child(n+25){display:none}}
 @media(prefers-reduced-motion:reduce){.lp-lights i{animation:none}}
 /* Nieve: capa fija que no ocupa espacio ni recibe clics */
 .lp-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:900;opacity:0;transition:opacity 1.2s ease}
