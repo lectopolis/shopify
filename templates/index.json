@@ -183,7 +183,7 @@
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "collection": "editorial-alba",
+        "collection": "penguin-random-house",
         "products_to_show": 12,
         "hide_sold_out": true,
         "columns_desktop": 6,
