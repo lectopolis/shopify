@@ -150,6 +150,28 @@
           data-cascade
         {% endif %}
       >
+        {%- liquid
+          # Lectópolis: permite pasar de «solo disponibles» a «todos» sin perder los demás filtros.
+          assign lp_stock_value = nil
+          for filter in collection.filters
+            if filter.param_name == 'filter.v.availability'
+              for value in filter.values
+                if value.value == '1'
+                  assign lp_stock_value = value
+                endif
+              endfor
+            endif
+          endfor
+        -%}
+        {%- if lp_stock_value != nil -%}
+          <p class="lp-availability page-width">
+            {%- if lp_stock_value.active -%}
+              <span>Mostrando solo libros disponibles.</span> <a href="{{ lp_stock_value.url_to_remove }}" data-lp-all>Ver también los agotados</a>
+            {%- else -%}
+              <span>Mostrando también libros agotados.</span> <a href="{{ lp_stock_value.url_to_add }}">Ver solo disponibles</a>
+            {%- endif -%}
+          </p>
+        {%- endif -%}
         {%- if collection.products.size == 0 -%}
           <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
             <div class="loading-overlay gradient"></div>

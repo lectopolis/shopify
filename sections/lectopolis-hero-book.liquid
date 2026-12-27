@@ -5,7 +5,29 @@
   assign slide_count = 0
   assign first_ratio = 2.0
   assign mobile_ratio = 1.6
+  # Fechas de los banners: 'Mostrar desde' se incluye y 'Se retira el día' se excluye (hora de la tienda).
+  # Los banners navideños del tema sin fecha de retiro usan la de Configuración del tema → Temporada navideña.
+  assign lp_today = 'now' | date: '%Y%m%d' | plus: 0
+  assign lp_active_slides = '|'
   for block in slides
+    assign lp_from = block.settings.start_date | default: '' | remove: '-' | strip | plus: 0
+    assign lp_until = block.settings.end_date | default: '' | remove: '-' | strip | plus: 0
+    if lp_until == 0 and block.settings.image == blank and block.settings.theme_banner contains 'navidad'
+      assign lp_until = settings.seasonal_end | default: '' | remove: '-' | strip | plus: 0
+    endif
+    if lp_today < lp_from
+      continue
+    endif
+    if lp_until > 0 and lp_today >= lp_until
+      continue
+    endif
+    assign lp_active_slides = lp_active_slides | append: block.id | append: '|'
+  endfor
+  for block in slides
+    assign lp_slide_key = '|' | append: block.id | append: '|'
+    unless lp_active_slides contains lp_slide_key
+      continue
+    endunless
     assign theme_banner = block.settings.theme_banner | default: 'none'
     if block.settings.image == blank and theme_banner == 'none'
       continue
@@ -37,6 +59,8 @@
     {%- if slide_count > 0 -%}
       {%- assign index = 0 -%}
       {%- for block in slides -%}
+        {%- assign lp_slide_key = '|' | append: block.id | append: '|' -%}
+        {%- unless lp_active_slides contains lp_slide_key -%}{%- continue -%}{%- endunless -%}
         {%- assign theme_banner = block.settings.theme_banner | default: 'none' -%}
         {%- if block.settings.image == blank and theme_banner == 'none' -%}{%- continue -%}{%- endif -%}
         {%- liquid
@@ -136,7 +160,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Los banners pasan como la hoja de un libro abierto. Agrega al menos dos banners con la misma proporción (recomendado 2172 × 724 px). Sin banners se muestra el banner de Lectópolis."
+      "content": "Los banners pasan como la hoja de un libro abierto. Agrega al menos dos banners con la misma proporción (recomendado 2172 × 724 px). Sin banners vigentes se muestra el banner de Lectópolis."
     },
     { "type": "text", "id": "label", "label": "Nombre para accesibilidad", "default": "Banners de Lectópolis" },
     { "type": "checkbox", "id": "autoplay", "label": "Pasar banners automáticamente", "default": false },
@@ -170,7 +194,9 @@
         },
         { "type": "image_picker", "id": "mobile_image", "label": "Imagen para móvil (opcional)", "info": "Usa la misma proporción en todos los banners de móvil." },
         { "type": "url", "id": "link", "label": "Enlace" },
-        { "type": "text", "id": "alt", "label": "Texto alternativo", "info": "Describe lo que dice el banner para lectores de pantalla y buscadores." }
+        { "type": "text", "id": "alt", "label": "Texto alternativo", "info": "Describe lo que dice el banner para lectores de pantalla y buscadores." },
+        { "type": "text", "id": "start_date", "label": "Mostrar desde (AAAA-MM-DD)", "info": "Opcional. Vacío: se muestra desde ya." },
+        { "type": "text", "id": "end_date", "label": "Se retira el día (AAAA-MM-DD)", "info": "Desde este día ya no se muestra. Vacío: no se retira, salvo los banners navideños del tema, que se retiran con la Temporada navideña." }
       ]
     }
   ],

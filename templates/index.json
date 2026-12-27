@@ -17,7 +17,8 @@
           "settings": {
             "theme_banner": "lectopolis-navidad-saludo",
             "link": "shopify://collections/all",
-            "alt": "¡Feliz Navidad! Lectópolis te desea una Navidad llena de buenas historias. Explora el catálogo."
+            "alt": "¡Feliz Navidad! Lectópolis te desea una Navidad llena de buenas historias. Explora el catálogo.",
+            "end_date": "2026-12-26"
           }
         },
         "slide_2": {
@@ -33,7 +34,8 @@
           "settings": {
             "theme_banner": "lectopolis-navidad-regalos",
             "link": "shopify://collections/all",
-            "alt": "Esta Navidad, regala un libro. Encuentra una historia para cada persona."
+            "alt": "Esta Navidad, regala un libro. Encuentra una historia para cada persona.",
+            "end_date": "2026-12-26"
           }
         }
       },
@@ -43,7 +45,7 @@
         "slide_3"
       ],
       "settings": {
-        "label": "Navidad en Lectópolis",
+        "label": "Banners de Lectópolis",
         "autoplay": false,
         "interval": 6,
         "duration": 14,

@@ -203,3 +203,21 @@ body.lp-store{background:var(--lp-paper);color:var(--lp-ink)}
 .lp-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:900;opacity:0;transition:opacity 1.2s ease}
 .lp-snow.is-on{opacity:1}
 body:has(predictive-search[open]) .lp-snow{opacity:0}
+
+/* Menú desplegable de categorías */
+.lp-navigation{position:relative}
+.lp-categories,.lp-categories>details{position:static}
+.lp-categories summary{display:flex;align-items:center;gap:7px;min-height:48px;padding:12px 6px;border-bottom:2px solid transparent;cursor:pointer;list-style:none;white-space:nowrap}
+.lp-categories summary::-webkit-details-marker{display:none}
+.lp-categories summary:hover,.lp-categories details[open] summary{background:#eaf7fc;border-color:var(--lp-black)}
+.lp-categories__caret{width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.lp-categories details[open] .lp-categories__caret{margin-top:3px;transform:rotate(225deg)}
+.lp-categories__panel{position:absolute;z-index:940;top:100%;left:50%;display:flex;gap:44px;width:max-content;max-width:100%;padding:24px 30px;transform:translateX(-50%);border:1px solid var(--lp-border);border-radius:0 0 6px 6px;background:#fff;box-shadow:0 12px 30px rgba(10,10,10,.14)}
+.lp-categories__title{margin:0 0 6px;font-size:12px;font-weight:700;color:#4a4f55}
+.lp-categories__list{margin:0;padding:0;list-style:none}
+.lp-navigation .lp-categories__list a{justify-content:flex-start;min-height:44px;padding:8px 6px;font-size:14px;font-weight:600;text-align:left;white-space:normal}
+@media(max-width:700px){.lp-categories{flex:1 1 auto}.lp-categories summary{justify-content:center;min-height:44px;padding:8px 2px}.lp-categories__panel{left:0;right:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;width:auto;max-height:65vh;overflow-y:auto;padding:18px;transform:none}}
+
+/* Disponibilidad en colecciones */
+.lp-availability{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-bottom:18px;font:13px/1.6 var(--font-body-family);color:var(--lp-ink)}
+.lp-availability a{display:inline-flex;align-items:center;min-height:44px;color:var(--lp-black);font-weight:700;text-decoration:underline;text-underline-offset:4px}

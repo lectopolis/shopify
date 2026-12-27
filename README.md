@@ -90,3 +90,10 @@ Correcciones: portada principal con `fetchpriority="high"`; ventana de zoom fuer
 - Se controla en **Configuración del tema → Temporada navideña**: activar/desactivar, fecha de inicio, fecha de fin, luces, nieve y cantidad de nieve.
 - Se apaga sola: desde la **fecha de fin** (por defecto `2027-01-01`, hora de Colombia) ya no se muestra, aunque la página esté en caché (el script vuelve a revisar la fecha en el navegador).
 - No afecta la velocidad: la nieve arranca después de cargar la página, se pausa con la pestaña oculta y se omite si el usuario pidió reducir el movimiento.
+
+## Banners con fecha, categorías, disponibilidad y envío
+
+- **Banners con fecha:** cada banner del Hero libro admite "Mostrar desde" y "Se retira el día" (AAAA-MM-DD). Los navideños del tema sin fecha se retiran con la Temporada navideña. Sin banners vigentes se muestra el banner fijo de Lectópolis.
+- **Categorías:** menú desplegable en el encabezado (`snippets/lectopolis-categories-menu.liquid`). Se puede elegir un menú de Shopify en **Lectópolis · Cabecera**; sin él, cada tema abre su colección si existe y, si no, una búsqueda.
+- **Disponibilidad:** al entrar a una colección desde un enlace de la tienda se agrega el filtro de disponibles (`assets/lectopolis-store.js`). La colección muestra un enlace para ver u ocultar agotados si el filtro de disponibilidad está activo en Shopify Search & Discovery. Una visita directa a la colección no se filtra.
+- **Envío gratis en la ficha:** usa el mismo monto de Configuración del tema → Carrito. Debe coincidir con la tarifa real de Shopify; 0 lo oculta.

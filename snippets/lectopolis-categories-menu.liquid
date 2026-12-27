@@ -1,0 +1,70 @@
+{% comment %}
+  Menú desplegable «Categorías» del encabezado.
+  - menu: menú elegido en Lectópolis · Cabecera → Menú de categorías (opcional).
+  Sin menú: cada categoría abre su colección si existe y tiene libros; si no, una búsqueda por su nombre.
+  Las editoriales solo aparecen si su colección existe y tiene libros.
+{% endcomment %}
+<details-disclosure class="lp-categories">
+  <details id="Details-lp-categories">
+    <summary>Categorías <span class="lp-categories__caret" aria-hidden="true"></span></summary>
+    <div id="lp-categories-panel" class="lp-categories__panel">
+      {%- if menu != blank and menu.links.size > 0 -%}
+        <ul class="lp-categories__list" role="list">
+          {%- for link in menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- for child in link.links -%}
+              <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        {%- liquid
+          assign lp_topics = 'Literatura:literatura,Infantil:infantil,Filosofía:filosofia,Poesía:poesia,Historia:historia,Arte:arte' | split: ','
+          assign lp_publishers = 'alianza,planeta,penguin-random-house,editorial-alba' | split: ','
+          assign lp_used = collections['libros-leidos']
+        -%}
+        <div>
+          <p class="lp-categories__title">Por tema</p>
+          <ul class="lp-categories__list" role="list">
+            {%- for topic in lp_topics -%}
+              {%- liquid
+                assign lp_topic = topic | split: ':'
+                assign lp_handle = lp_topic[1]
+                assign lp_long_handle = 'libros-' | append: lp_handle
+                assign lp_target = collections[lp_long_handle]
+                if lp_target == blank or lp_target.all_products_count == 0
+                  assign lp_target = collections[lp_handle]
+                endif
+              -%}
+              <li><a href="{% if lp_target != blank and lp_target.all_products_count > 0 %}{{ lp_target.url }}{% else %}{{ routes.search_url }}?type=product&amp;q={{ lp_topic[0] | url_encode }}{% endif %}">{{ lp_topic[0] }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+        <div>
+          <p class="lp-categories__title">Por editorial</p>
+          <ul class="lp-categories__list" role="list">
+            {%- for handle in lp_publishers -%}
+              {%- assign lp_target = collections[handle] -%}
+              {%- if lp_target != blank and lp_target.all_products_count > 0 -%}
+                <li><a href="{{ lp_target.url }}">{{ lp_target.title | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+            <li><a href="{{ routes.collections_url }}">Ver todas las colecciones</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="lp-categories__title">Segunda mano</p>
+          <ul class="lp-categories__list" role="list">
+            <li>
+              {%- if lp_used != blank and lp_used.all_products_count > 0 -%}
+                <a href="{{ lp_used.url }}">Libros leídos</a>
+              {%- else -%}
+                <a href="https://wa.me/573136118658?text=Hola%2C%20quisiera%20consultar%20por%20los%20libros%20le%C3%ADdos." target="_blank" rel="noopener">Libros leídos: consultar ↗</a>
+              {%- endif -%}
+            </li>
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </details>
+</details-disclosure>
