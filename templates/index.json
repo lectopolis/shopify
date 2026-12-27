@@ -9,17 +9,6 @@
  */
 {
   "sections": {
-    "lectopolis_estanteria": {
-      "type": "lectopolis-estanteria",
-      "settings": {
-        "title": "Saca un libro de la estantería",
-        "text": "Somos una librería de dos mujeres, con más de 15 años entre libros. Vendemos libros nuevos y leídos, con envíos a toda Colombia.",
-        "button_label": "Ver todos los libros",
-        "books": [],
-        "collection": "libreria-online",
-        "books_limit": 18
-      }
-    },
     "lectopolis_hero_book": {
       "type": "lectopolis-hero-book",
       "blocks": {
@@ -59,7 +48,6 @@
         "slide_2",
         "slide_3"
       ],
-      "disabled": true,
       "settings": {
         "label": "Banners de Lectópolis",
         "autoplay": false,
@@ -280,7 +268,6 @@
     }
   },
   "order": [
-    "lectopolis_estanteria",
     "lectopolis_hero_book",
     "featured_collection",
     "lectopolis_nuevos_leidos",
