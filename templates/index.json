@@ -96,7 +96,12 @@
         "used_title": "Libros leídos",
         "used_text": "Ya tuvieron una vida. Les falta la que les des tú.",
         "used_label": "Ver los libros leídos",
-        "used_collection": ""
+        "used_collection": "",
+        "title_size": 54,
+        "text_size": 19,
+        "link_size": 19,
+        "title_size_mobile": 36,
+        "text_size_mobile": 19
       }
     },
     "lectopolis_editorial": {
@@ -163,7 +168,7 @@
         "text": "Detrás de Lectópolis hay dos mujeres que llevan más de 15 años entre libros. Completa la frase y te ayudamos a elegir.",
         "title_size": 50,
         "text_size": 20,
-        "phrase_size": 60,
+        "phrase_size": 50,
         "button_size": 17,
         "title_size_mobile": 34,
         "text_size_mobile": 18,
