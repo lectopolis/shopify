@@ -7,7 +7,7 @@
   assign first_message = 'Hola. Busco un libro para mí. Me gustaría una novela. Lo quiero nuevo o leído. ¿Qué me recomiendan?'
   assign genres = 'una novela:novela,poesía:poesía,filosofía:filosofía,historia:historia,arte:arte,un cuento infantil:infantil' | split: ','
 -%}
-<section class="lt-ask" aria-labelledby="AskTitle-{{ section.id }}">
+<section class="lt-ask" style="--lt-title:{{ section.settings.title_size }};--lt-title-m:{{ section.settings.title_size_mobile }};--lt-text:{{ section.settings.text_size }};--lt-text-m:{{ section.settings.text_size_mobile }};--lt-phrase:{{ section.settings.phrase_size }};--lt-phrase-m:{{ section.settings.phrase_size_mobile }};--lt-btn:{{ section.settings.button_size }}" aria-labelledby="AskTitle-{{ section.id }}">
   <div class="lt-wrap lt-ask__grid{% if section.blocks.size > 0 %} lt-ask__grid--people{% endif %}">
     <div class="lt-ask__main">
       <h2 id="AskTitle-{{ section.id }}">{{ section.settings.title | escape }}</h2>
@@ -69,7 +69,16 @@
   "enabled_on": { "templates": ["index"] },
   "settings": [
     { "type": "text", "id": "title", "label": "Título", "default": "Pregúntales a las libreras" },
-    { "type": "textarea", "id": "text", "label": "Texto", "default": "Detrás de Lectópolis hay dos mujeres que llevan más de 15 años entre libros. Completa la frase y te ayudamos a elegir." }
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Detrás de Lectópolis hay dos mujeres que llevan más de 15 años entre libros. Completa la frase y te ayudamos a elegir." },
+    { "type": "header", "content": "Tamaño de letra en computador", "info": "En pantallas medianas se reduce de forma proporcional." },
+    { "type": "range", "id": "title_size", "label": "Título", "min": 30, "max": 100, "step": 2, "unit": "px", "default": 54 },
+    { "type": "range", "id": "text_size", "label": "Texto", "min": 14, "max": 32, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "phrase_size", "label": "Frase para completar", "min": 28, "max": 120, "step": 2, "unit": "px", "default": 72 },
+    { "type": "range", "id": "button_size", "label": "Botones", "min": 14, "max": 26, "step": 1, "unit": "px", "default": 17 },
+    { "type": "header", "content": "Tamaño de letra en celular" },
+    { "type": "range", "id": "title_size_mobile", "label": "Título", "min": 24, "max": 60, "step": 1, "unit": "px", "default": 34 },
+    { "type": "range", "id": "text_size_mobile", "label": "Texto", "min": 14, "max": 26, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "phrase_size_mobile", "label": "Frase para completar", "min": 18, "max": 48, "step": 1, "unit": "px", "default": 28 }
   ],
   "blocks": [
     {

@@ -104,10 +104,11 @@ body.lp-store :is(.lp-site-header, .lp-footer) { padding-inline: var(--lt-edge);
 /* ---------- Las libreras ---------- */
 .lt-ask { padding-block: clamp(56px, 8vw, 112px); background: var(--lt-night); color: #fff; font: 19px/1.5 var(--font-body-family); }
 .lt-ask__grid--people { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 64px; align-items: center; }
-.lt-ask h2 { font: 700 clamp(34px, 3.6vw, 54px)/1.05 var(--font-heading-family); text-wrap: balance; }
-.lt-ask .lt-ask__text { max-width: 58ch; margin-top: 14px; color: #d6e5ee; }
-.lt-ask .lt-ask__sentence { margin-block: clamp(28px, 4vw, 52px); font: 400 clamp(28px, 4.8vw, 72px)/1.38 var(--font-heading-family); }
-.lt-ask__grid--people .lt-ask__sentence { font-size: clamp(28px, 3vw, 42px); }
+.lt-ask h2 { font: 700 clamp(min(var(--lt-title-m) * 1px, var(--lt-title) * 1px), var(--lt-title) / 15 * 1vw, var(--lt-title) * 1px)/1.05 var(--font-heading-family); text-wrap: balance; }
+.lt-ask .lt-ask__text { max-width: 58ch; margin-top: 14px; color: #d6e5ee; font-size: calc(var(--lt-text) * 1px); }
+.lt-ask .lt-ask__actions .lt-button { font-size: calc(var(--lt-btn) * 1px); }
+.lt-ask .lt-ask__sentence { margin-block: clamp(28px, 4vw, 52px); font: 400 clamp(min(var(--lt-phrase-m) * 1px, var(--lt-phrase) * 1px), var(--lt-phrase) / 15 * 1vw, var(--lt-phrase) * 1px)/1.38 var(--font-heading-family); }
+.lt-ask .lt-ask__grid--people .lt-ask__sentence { font-size: clamp(min(var(--lt-phrase-m) * 1px, var(--lt-phrase) * 1px), var(--lt-phrase) * .6 / 15 * 1vw, var(--lt-phrase) * .6 * 1px); }
 .lt-ask__sentence > span { display: block; }
 .lt-ask select { max-width: 100%; margin: 0; padding: 0 .75em .02em 0; border: 0; border-bottom: 3px solid var(--lp-cyan); border-radius: 0; appearance: none; -webkit-appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2b935' stroke-width='2'/%3E%3C/svg%3E") right .08em top 60% / .42em auto no-repeat; color: var(--lp-cyan); font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; field-sizing: content; text-overflow: ellipsis; transition: background-color .2s; }
 .lt-ask select:hover { background-color: #ffffff14; }
@@ -239,6 +240,7 @@ body.lp-store .lp-book-page .product__description, body.lp-store .lectopolis-pro
   .lt-fan { right: 10%; width: 118px; height: 180px; bottom: -20px; }
   .lt-fan img { max-height: 186px; }
   .lt-exlibris { right: 20px; bottom: 26px; width: 180px; padding: 14px; font-size: 18px; }
+  .lt-ask .lt-ask__text { font-size: calc(var(--lt-text-m) * 1px); }
   .lt-ask__actions .lt-button { width: 100%; }
 }
 @media (max-width: 360px) {
