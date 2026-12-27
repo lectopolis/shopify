@@ -249,8 +249,10 @@
   <script src="{{ 'details-modal.js' | asset_url }}" defer></script>
   <script src="{{ 'search-form.js' | asset_url }}" defer></script>
   <script src="{{ 'lectopolis-store.js' | asset_url }}" defer></script>
+  <script src="{{ 'lectopolis-tema.js' | asset_url }}" defer></script>
   {% if settings.animations_reveal_on_scroll %}<script src="{{ 'animations.js' | asset_url }}" defer></script>{% endif %}
   {{ content_for_header }}
+  {{ 'lectopolis-tema.css' | asset_url | stylesheet_tag }}
 </head>
 <body class="lp-store gradient">
   <a class="skip-to-content-link button visually-hidden" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>

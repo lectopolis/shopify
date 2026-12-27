@@ -1,0 +1,88 @@
+{%- comment -%}
+  Lectópolis · Las libreras: una frase para completar que termina en el catálogo o en el WhatsApp de las libreras.
+  Las fotos, nombres y recomendaciones solo aparecen cuando se agregan en el editor.
+{%- endcomment -%}
+{%- liquid
+  assign wa_url = 'https://wa.me/573136118658?text='
+  assign first_message = 'Hola. Busco un libro para mí. Me gustaría una novela. Lo quiero nuevo o leído. ¿Qué me recomiendan?'
+  assign genres = 'una novela:novela,poesía:poesía,filosofía:filosofía,historia:historia,arte:arte,un cuento infantil:infantil' | split: ','
+-%}
+<section class="lt-ask" aria-labelledby="AskTitle-{{ section.id }}">
+  <div class="lt-wrap lt-ask__grid{% if section.blocks.size > 0 %} lt-ask__grid--people{% endif %}">
+    <div class="lt-ask__main">
+      <h2 id="AskTitle-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+      <p class="lt-ask__text">{{ section.settings.text | escape }}</p>
+      <lt-ask>
+        <form action="{{ routes.search_url }}" method="get" class="lt-ask__form">
+          <input type="hidden" name="type" value="product">
+          <p class="lt-ask__sentence">
+            <span>Busco <select data-lt-who aria-label="Para quién es el libro">
+              <option>un libro para mí</option>
+              <option>un regalo</option>
+              <option>un libro para una niña o un niño</option>
+            </select>.</span>
+            <span>Me gustaría <select name="q" data-lt-genre aria-label="Qué tipo de libro">
+              {%- for genre in genres -%}
+                {%- assign parts = genre | split: ':' -%}
+                <option value="{{ parts[1] }}">{{ parts[0] }}</option>
+              {%- endfor -%}
+            </select>.</span>
+            <span>Lo quiero <select data-lt-state aria-label="Nuevo o leído">
+              <option>nuevo o leído</option>
+              <option>nuevo</option>
+              <option>leído</option>
+            </select>.</span>
+          </p>
+          <div class="lt-ask__actions">
+            <a class="lt-button lt-button--ribbon" href="{{ wa_url }}{{ first_message | url_encode }}" data-lt-whatsapp data-base="{{ wa_url }}" target="_blank" rel="noopener">Pedir recomendación por WhatsApp</a>
+            <button class="lt-button lt-button--line" type="submit">Buscar en el catálogo</button>
+          </div>
+        </form>
+      </lt-ask>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="lt-people" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign pick = block.settings.book -%}
+          <li class="lt-person" {{ block.shopify_attributes }}>
+            {%- if block.settings.photo != blank -%}
+              {{ block.settings.photo | image_url: width: 800 | image_tag: widths: '300, 480, 800', sizes: '(min-width: 990px) 260px, 45vw', loading: 'lazy', class: 'lt-person__photo', alt: block.settings.name }}
+            {%- elsif request.design_mode -%}
+              <span class="lt-person__photo lt-person__photo--empty">Agrega aquí la foto</span>
+            {%- endif -%}
+            {%- if block.settings.name != blank -%}<h3>{{ block.settings.name | escape }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+            {%- if pick != blank -%}<a class="lt-person__pick" href="{{ pick.url }}">Recomienda: {% render 'lectopolis-book-title', book: pick %}</a>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lectópolis · Las libreras",
+  "tag": "div",
+  "max_blocks": 2,
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Pregúntales a las libreras" },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Detrás de Lectópolis hay dos mujeres que llevan más de 15 años entre libros. Completa la frase y te ayudamos a elegir." }
+  ],
+  "blocks": [
+    {
+      "type": "librera",
+      "name": "Librera",
+      "settings": [
+        { "type": "image_picker", "id": "photo", "label": "Foto (vertical, 4:5)" },
+        { "type": "text", "id": "name", "label": "Nombre" },
+        { "type": "textarea", "id": "text", "label": "Presentación breve" },
+        { "type": "product", "id": "book", "label": "Libro que recomienda" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Lectópolis · Las libreras" }]
+}
+{% endschema %}

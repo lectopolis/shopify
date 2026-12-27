@@ -97,3 +97,12 @@ Correcciones: portada principal con `fetchpriority="high"`; ventana de zoom fuer
 - **Categorías:** menú desplegable en el encabezado (`snippets/lectopolis-categories-menu.liquid`). Se puede elegir un menú de Shopify en **Lectópolis · Cabecera**; sin él, cada tema abre su colección si existe y, si no, una búsqueda.
 - **Disponibilidad:** al entrar a una colección desde un enlace de la tienda se agrega el filtro de disponibles (`assets/lectopolis-store.js`). La colección muestra un enlace para ver u ocultar agotados si el filtro de disponibilidad está activo en Shopify Search & Discovery. Una visita directa a la colección no se filtra.
 - **Envío gratis en la ficha:** usa el mismo monto de Configuración del tema → Carrito. Debe coincidir con la tarifa real de Shopify; 0 lo oculta.
+
+## Tema de las libreras (rama `tema-dos-libreras`)
+
+- **Estantería** (`sections/lectopolis-estanteria.liquid`): libros del catálogo de lomo; al tocar uno sale, gira y muestra la portada, y el segundo toque abre la ficha. Funciona con teclado y, sin JavaScript, son enlaces. Solo usa libros con existencias.
+- **Nuevos y leídos** (`sections/lectopolis-nuevos-leidos.liquid`): sin colección de leídos, ese panel abre WhatsApp.
+- **Las libreras** (`sections/lectopolis-libreras.liquid`): frase para completar que busca en el catálogo o arma el mensaje de WhatsApp. Admite dos bloques "Librera" con foto, nombre, presentación y libro recomendado; sin bloques no se muestra nada de eso.
+- **Estilos e interacciones:** `assets/lectopolis-tema.css` (se carga al final) y `assets/lectopolis-tema.js`: tapas que se abren, portada que viaja a la ficha (View Transitions), vuelo al carrito, inclinación de la portada y barra de compra en móvil. Con movimiento reducido se desactivan.
+- **Tipografía:** Alegreya y Alegreya Sans, de la biblioteca de Shopify; se cambian en Configuración del tema.
+- El Hero libro queda desactivado en el inicio y se puede volver a activar en el editor.

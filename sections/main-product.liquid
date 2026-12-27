@@ -929,6 +929,7 @@
       </modal-dialog>
     {%- endfor -%}
 
+    <div class="lt-buybar quick-add-hidden" data-lt-buybar inert><span data-lt-price>{{ product.selected_or_first_available_variant.price | money }}</span><button type="button" class="lt-button">{{ 'products.product.add_to_cart' | t }}</button></div>
     {%- if product.media.size > 0 -%}
       <script src="{{ 'product-modal.js' | asset_url }}" defer="defer"></script>
       <script src="{{ 'media-gallery.js' | asset_url }}" defer="defer"></script>

@@ -1,0 +1,70 @@
+{%- comment -%} Lectópolis · Nuevos y leídos: dos tapas enfrentadas; la que se señala se abre más. {%- endcomment -%}
+{%- liquid
+  assign new_collection = section.settings.new_collection
+  assign used_collection = section.settings.used_collection
+  assign new_url = new_collection.url | default: routes.all_products_collection_url
+  if new_collection == blank
+    assign new_collection = collections.all
+    assign new_url = new_url | append: '?sort_by=created-descending'
+  endif
+  assign new_books = new_collection.products | where: 'available', true
+  if used_collection != blank
+    assign used_books = used_collection.products | where: 'available', true
+  endif
+  assign used_message = 'Hola, quisiera saber qué libros leídos tienen disponibles.' | url_encode
+-%}
+<section class="lt-wrap lt-duo" aria-label="Libros nuevos y libros leídos">
+  <a class="lt-duo__panel lt-duo__panel--new" href="{{ new_url }}">
+    <span class="lt-duo__copy">
+      <span class="lt-duo__title" role="heading" aria-level="2">{{ section.settings.new_title | escape }}</span>
+      <span class="lt-duo__text">{{ section.settings.new_text | escape }}</span>
+      <span class="lt-duo__go">{{ section.settings.new_label | escape }}</span>
+    </span>
+    <span class="lt-fan" aria-hidden="true">
+      {%- for book in new_books limit: 3 -%}
+        {%- if book.featured_image != blank -%}{{ book.featured_image | image_url: width: 480 | image_tag: widths: '180, 300, 480', sizes: '190px', loading: 'lazy', alt: '' }}{%- endif -%}
+      {%- endfor -%}
+    </span>
+  </a>
+  <a class="lt-duo__panel lt-duo__panel--used" {% if used_collection != blank %}href="{{ used_collection.url }}"{% else %}href="https://wa.me/573136118658?text={{ used_message }}" target="_blank" rel="noopener"{% endif %}>
+    <span class="lt-duo__copy">
+      <span class="lt-duo__title" role="heading" aria-level="2">{{ section.settings.used_title | escape }}</span>
+      <span class="lt-duo__text">{{ section.settings.used_text | escape }}</span>
+      <span class="lt-duo__go">{% if used_collection != blank %}{{ section.settings.used_label | escape }}{% else %}Preguntar por WhatsApp{% endif %}</span>
+    </span>
+    {%- if used_books != blank and used_books.size > 2 -%}
+      <span class="lt-fan" aria-hidden="true">
+        {%- for book in used_books limit: 3 -%}
+          {%- if book.featured_image != blank -%}{{ book.featured_image | image_url: width: 480 | image_tag: widths: '180, 300, 480', sizes: '190px', loading: 'lazy', alt: '' }}{%- endif -%}
+        {%- endfor -%}
+      </span>
+    {%- else -%}
+      <span class="lt-exlibris" aria-hidden="true">
+        <span class="lt-exlibris__head">Este libro es de</span>
+        <s>quien lo leyó antes</s>
+        <span class="lt-exlibris__you">quien lo lea ahora</span>
+      </span>
+    {%- endif -%}
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "Nuevos y leídos",
+  "tag": "div",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "header", "content": "Libros nuevos" },
+    { "type": "text", "id": "new_title", "label": "Título", "default": "Libros nuevos" },
+    { "type": "textarea", "id": "new_text", "label": "Texto", "default": "Para ser la primera persona en abrirlos." },
+    { "type": "text", "id": "new_label", "label": "Texto del enlace", "default": "Ver los libros nuevos" },
+    { "type": "collection", "id": "new_collection", "label": "Colección" },
+    { "type": "header", "content": "Libros leídos" },
+    { "type": "text", "id": "used_title", "label": "Título", "default": "Libros leídos" },
+    { "type": "textarea", "id": "used_text", "label": "Texto", "default": "Ya tuvieron una vida. Les falta la que les des tú." },
+    { "type": "text", "id": "used_label", "label": "Texto del enlace", "default": "Ver los libros leídos" },
+    { "type": "collection", "id": "used_collection", "label": "Colección", "info": "Sin colección, el panel abre WhatsApp para preguntar por los libros leídos." }
+  ],
+  "presets": [{ "name": "Nuevos y leídos" }]
+}
+{% endschema %}

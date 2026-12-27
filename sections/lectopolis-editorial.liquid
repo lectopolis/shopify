@@ -10,13 +10,13 @@
 -%}
 
 <div class="lpe">
-  <section class="lpe-wrap lpe-opening" aria-labelledby="EditorialTitle-{{ section.id }}">
+  {% if section.settings.show_opening %}<section class="lpe-wrap lpe-opening" aria-labelledby="EditorialTitle-{{ section.id }}">
     <div>
       <h1 id="EditorialTitle-{{ section.id }}">{{ section.settings.title | escape }}</h1>
       <p class="lpe-intro">{{ section.settings.intro | escape }}</p>
     </div>
     <a class="lpe-button" href="{{ routes.all_products_collection_url }}">Ver todos los libros <span aria-hidden="true">→</span></a>
-  </section>
+  </section>{% endif %}
 
   {% if books.size > 0 %}
     <section class="lpe-wrap lpe-featured" aria-labelledby="EditorialFeatured-{{ section.id }}">
@@ -47,7 +47,7 @@
     </section>
   {% endif %}
 
-  <section class="lpe-wrap lpe-shelves" id="EditorialShelves-{{ section.id }}" aria-labelledby="EditorialShelvesTitle-{{ section.id }}">
+  {% if section.settings.show_shelves %}<section class="lpe-wrap lpe-shelves" id="EditorialShelves-{{ section.id }}" aria-labelledby="EditorialShelvesTitle-{{ section.id }}">
     <div class="lpe-heading"><h2 id="EditorialShelvesTitle-{{ section.id }}">¿Qué quieres leer hoy?</h2></div>
     <div class="lpe-shelf-grid">
       {% for block in section.blocks %}
@@ -71,7 +71,7 @@
         </a>
       {% endfor %}
     </div>
-  </section>
+  </section>{% endif %}
 
 </div>
 
@@ -81,6 +81,8 @@
   "max_blocks": 3,
   "enabled_on": { "templates": ["index"] },
   "settings": [
+    { "type": "checkbox", "id": "show_opening", "label": "Mostrar título principal", "default": true },
+    { "type": "checkbox", "id": "show_shelves", "label": "Mostrar los tres accesos", "default": true },
     { "type": "text", "id": "title", "label": "Título", "default": "Encuentra tu próxima lectura" },
     { "type": "textarea", "id": "intro", "label": "Introducción", "default": "Libros nuevos y de segunda mano para ti o para regalar. Envíos a toda Colombia." },
     { "type": "product_list", "id": "editorial_picks", "label": "Libros elegidos", "limit": 8 },

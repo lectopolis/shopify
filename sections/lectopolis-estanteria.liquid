@@ -1,0 +1,85 @@
+{%- comment -%}
+  Lectópolis · Estantería: los libros del catálogo se ven de lomo; al tocar uno, sale, gira y muestra la portada.
+  Sin JavaScript cada lomo es un enlace a la ficha del libro.
+{%- endcomment -%}
+{%- liquid
+  assign limit = section.settings.books_limit
+  assign shelf_collection = section.settings.collection
+  if shelf_collection == blank
+    assign shelf_collection = collections.all
+  endif
+  assign shelf_books = shelf_collection.products | where: 'available', true
+  if section.settings.books != blank
+    assign picks = section.settings.books | where: 'available', true
+    assign shelf_books = picks | concat: shelf_books | uniq
+  endif
+  assign heights = '96,88,100,92,84,98,90,94' | split: ','
+  assign spines = '54,44,60,48,52,42,58,46' | split: ','
+  assign cloths = 'azul,hueso,negro,guinda,cielo,tinta,cinta' | split: ','
+-%}
+<section class="lt-shelf" aria-labelledby="ShelfTitle-{{ section.id }}">
+  <div class="lt-wrap lt-shelf__intro">
+    <h1 id="ShelfTitle-{{ section.id }}">{{ section.settings.title | escape }}</h1>
+    <div class="lt-shelf__side">
+      <p>{{ section.settings.text | escape }}</p>
+      <a class="lt-button" href="{{ routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+    </div>
+  </div>
+
+  {%- if shelf_books.size > 0 -%}
+    <lt-shelf class="lt-shelf__stage">
+      <ul class="lt-shelf__row" role="list" tabindex="-1">
+        {%- for book in shelf_books limit: limit -%}
+          {%- liquid
+            assign i = forloop.index0 | modulo: 8
+            assign c = forloop.index0 | modulo: 7
+            assign ratio = book.featured_image.aspect_ratio | default: 0.66 | at_least: 0.5 | at_most: 1
+            assign short_title = book.title | split: ' - ' | first
+          -%}
+          <li class="lt-book lt-cloth--{{ cloths[c] }}" style="--h:{{ heights[i] | divided_by: 100.0 }};--s:{{ spines[i] }};--r:{{ ratio }};--i:{{ forloop.index0 }}">
+            <a class="lt-book__link" href="{{ book.url }}" data-lt-book aria-label="{% render 'lectopolis-book-title', book: book %}, {{ book.price_min | money | strip_html | escape }}">
+              <span class="lt-book__box">
+                <span class="lt-book__spine" aria-hidden="true">
+                  <span class="lt-book__title">{{ short_title | escape }}</span>
+                  <span class="lt-book__mark">{{ book.vendor | truncatewords: 1, '' | truncate: 9, '' | escape }}</span>
+                </span>
+                <span class="lt-book__cover">
+                  {%- if book.featured_image != blank -%}
+                    {{ book.featured_image | image_url: width: 640 | image_tag: widths: '240, 360, 480, 640', sizes: '260px', loading: 'lazy', alt: '' }}
+                  {%- else -%}
+                    <span class="lt-book__nocover" aria-hidden="true">{{ short_title | escape }}</span>
+                  {%- endif -%}
+                </span>
+              </span>
+            </a>
+            <template>
+              <span class="lt-label__title">{% render 'lectopolis-book-title', book: book %}</span>
+              <span class="lt-label__price">{% if book.price_varies %}Desde {% endif %}{{ book.price_min | money }}</span>
+              <a class="lt-label__link" href="{{ book.url }}">Ver libro</a>
+            </template>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="lt-shelf__plank">
+        <div class="lt-label" data-lt-label aria-live="polite" hidden></div>
+      </div>
+    </lt-shelf>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Lectópolis · Estantería",
+  "tag": "div",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Saca un libro de la estantería" },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Somos una librería de dos mujeres, con más de 15 años entre libros. Vendemos libros nuevos y leídos, con envíos a toda Colombia." },
+    { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "Ver todos los libros" },
+    { "type": "product_list", "id": "books", "label": "Libros elegidos", "limit": 18, "info": "Van primero. Solo se muestran los que tienen existencias." },
+    { "type": "collection", "id": "collection", "label": "Colección para completar la estantería" },
+    { "type": "range", "id": "books_limit", "label": "Cantidad de libros", "min": 6, "max": 18, "step": 1, "default": 18 }
+  ],
+  "presets": [{ "name": "Lectópolis · Estantería" }]
+}
+{% endschema %}

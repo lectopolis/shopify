@@ -53,7 +53,8 @@
         "caption": "Más de 15 años compartiendo historias.",
         "button_label": "Ver todos los libros",
         "button_link": ""
-      }
+      },
+      "disabled": true
     },
     "lectopolis_editorial": {
       "type": "lectopolis-editorial",
@@ -107,13 +108,15 @@
           "a-traves-de-una-ventana-treinta-anos-estudiando-a-los-chimpances-9788411485609"
         ],
         "featured_collection": "alianza",
-        "featured_title": "Autoras para descubrir"
+        "featured_title": "Autoras para descubrir",
+        "show_opening": false,
+        "show_shelves": false
       }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "enable_separator": true,
+        "enable_separator": false,
         "separator_width": 160,
         "separator_thickness": 1,
         "separator_spacing": 20,
@@ -123,7 +126,7 @@
         "show_description": false,
         "description_style": "body",
         "collection": "libreria-online",
-        "products_to_show": 24,
+        "products_to_show": 12,
         "hide_sold_out": true,
         "columns_desktop": 6,
         "full_width": false,
@@ -149,7 +152,7 @@
     "featured_collection_AFyeht": {
       "type": "featured-collection",
       "settings": {
-        "enable_separator": true,
+        "enable_separator": false,
         "separator_width": 160,
         "separator_thickness": 1,
         "separator_spacing": 20,
@@ -159,7 +162,7 @@
         "show_description": false,
         "description_style": "body",
         "collection": "planeta",
-        "products_to_show": 12,
+        "products_to_show": 6,
         "hide_sold_out": true,
         "columns_desktop": 6,
         "full_width": false,
@@ -176,7 +179,7 @@
     "featured_collection_rzPdAr": {
       "type": "featured-collection",
       "settings": {
-        "enable_separator": true,
+        "enable_separator": false,
         "separator_width": 160,
         "separator_thickness": 1,
         "separator_spacing": 20,
@@ -186,7 +189,7 @@
         "show_description": false,
         "description_style": "body",
         "collection": "penguin-random-house",
-        "products_to_show": 12,
+        "products_to_show": 6,
         "hide_sold_out": true,
         "columns_desktop": 6,
         "full_width": false,
@@ -203,7 +206,7 @@
     "cf041c51-04b0-4692-a755-688469da084e": {
       "type": "featured-blog",
       "settings": {
-        "heading": "Blog posts",
+        "heading": "Del blog",
         "heading_size": "h1",
         "blog": "noticias",
         "post_limit": 4,
@@ -232,12 +235,33 @@
     "lectopolis_book_request": {
       "type": "lectopolis-book-request",
       "settings": {}
+    },
+    "lectopolis_estanteria": {
+      "type": "lectopolis-estanteria",
+      "settings": {
+        "title": "Saca un libro de la estantería",
+        "text": "Somos una librería de dos mujeres, con más de 15 años entre libros. Vendemos libros nuevos y leídos, con envíos a toda Colombia.",
+        "button_label": "Ver todos los libros",
+        "collection": "libreria-online",
+        "books_limit": 18
+      }
+    },
+    "lectopolis_nuevos_leidos": {
+      "type": "lectopolis-nuevos-leidos",
+      "settings": {}
+    },
+    "lectopolis_libreras": {
+      "type": "lectopolis-libreras",
+      "settings": {}
     }
   },
   "order": [
+    "lectopolis_estanteria",
     "lectopolis_hero_book",
-    "lectopolis_editorial",
     "featured_collection",
+    "lectopolis_nuevos_leidos",
+    "lectopolis_editorial",
+    "lectopolis_libreras",
     "editorial_divider_2",
     "featured_collection_AFyeht",
     "featured_collection_rzPdAr",
