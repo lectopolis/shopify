@@ -9,6 +9,17 @@
  */
 {
   "sections": {
+    "lectopolis_estanteria": {
+      "type": "lectopolis-estanteria",
+      "settings": {
+        "title": "Saca un libro de la estantería",
+        "text": "Somos una librería de dos mujeres, con más de 15 años entre libros. Vendemos libros nuevos y leídos, con envíos a toda Colombia.",
+        "button_label": "Ver todos los libros",
+        "books": [],
+        "collection": "libreria-online",
+        "books_limit": 18
+      }
+    },
     "lectopolis_hero_book": {
       "type": "lectopolis-hero-book",
       "blocks": {
@@ -18,6 +29,7 @@
             "theme_banner": "lectopolis-navidad-saludo",
             "link": "shopify://collections/all",
             "alt": "¡Feliz Navidad! Lectópolis te desea una Navidad llena de buenas historias. Explora el catálogo.",
+            "start_date": "",
             "end_date": "2026-12-26"
           }
         },
@@ -26,7 +38,9 @@
           "settings": {
             "theme_banner": "lectopolis-navidad-descuento",
             "link": "shopify://collections/all",
-            "alt": "15% de descuento en todo el catálogo. Ver todos los libros."
+            "alt": "15% de descuento en todo el catálogo. Ver todos los libros.",
+            "start_date": "",
+            "end_date": ""
           }
         },
         "slide_3": {
@@ -35,6 +49,7 @@
             "theme_banner": "lectopolis-navidad-regalos",
             "link": "shopify://collections/all",
             "alt": "Esta Navidad, regala un libro. Encuentra una historia para cada persona.",
+            "start_date": "",
             "end_date": "2026-12-26"
           }
         }
@@ -44,6 +59,7 @@
         "slide_2",
         "slide_3"
       ],
+      "disabled": true,
       "settings": {
         "label": "Banners de Lectópolis",
         "autoplay": false,
@@ -53,8 +69,47 @@
         "caption": "Más de 15 años compartiendo historias.",
         "button_label": "Ver todos los libros",
         "button_link": ""
-      },
-      "disabled": true
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "enable_separator": false,
+        "separator_width": 160,
+        "separator_thickness": 1,
+        "separator_spacing": 20,
+        "title": "Novedades",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "libreria-online",
+        "products_to_show": 12,
+        "hide_sold_out": true,
+        "columns_desktop": 6,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "scheme-1",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 60
+      }
+    },
+    "lectopolis_nuevos_leidos": {
+      "type": "lectopolis-nuevos-leidos",
+      "settings": {
+        "new_title": "Libros nuevos",
+        "new_text": "Para ser la primera persona en abrirlos.",
+        "new_label": "Ver los libros nuevos",
+        "new_collection": "",
+        "used_title": "Libros leídos",
+        "used_text": "Ya tuvieron una vida. Les falta la que les des tú.",
+        "used_label": "Ver los libros leídos",
+        "used_collection": ""
+      }
     },
     "lectopolis_editorial": {
       "type": "lectopolis-editorial",
@@ -99,6 +154,8 @@
         "browse_publishers"
       ],
       "settings": {
+        "show_opening": false,
+        "show_shelves": false,
         "title": "Encuentra tu próxima lectura",
         "intro": "Libros nuevos y de segunda mano para ti o para regalar. Envíos a toda Colombia.",
         "editorial_picks": [
@@ -108,36 +165,21 @@
           "a-traves-de-una-ventana-treinta-anos-estudiando-a-los-chimpances-9788411485609"
         ],
         "featured_collection": "alianza",
-        "featured_title": "Autoras para descubrir",
-        "show_opening": false,
-        "show_shelves": false
+        "featured_title": "Autoras para descubrir"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "lectopolis_libreras": {
+      "type": "lectopolis-libreras",
       "settings": {
-        "enable_separator": false,
-        "separator_width": 160,
-        "separator_thickness": 1,
-        "separator_spacing": 20,
-        "title": "Novedades",
-        "heading_size": "h1",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "libreria-online",
-        "products_to_show": 12,
-        "hide_sold_out": true,
-        "columns_desktop": 6,
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 80,
-        "padding_bottom": 60
+        "title": "Pregúntales a las libreras",
+        "text": "Detrás de Lectópolis hay dos mujeres que llevan más de 15 años entre libros. Completa la frase y te ayudamos a elegir.",
+        "title_size": 50,
+        "text_size": 20,
+        "phrase_size": 60,
+        "button_size": 17,
+        "title_size_mobile": 34,
+        "text_size_mobile": 18,
+        "phrase_size_mobile": 28
       }
     },
     "editorial_divider_2": {
@@ -234,24 +276,6 @@
     },
     "lectopolis_book_request": {
       "type": "lectopolis-book-request",
-      "settings": {}
-    },
-    "lectopolis_estanteria": {
-      "type": "lectopolis-estanteria",
-      "settings": {
-        "title": "Saca un libro de la estantería",
-        "text": "Somos una librería de dos mujeres, con más de 15 años entre libros. Vendemos libros nuevos y leídos, con envíos a toda Colombia.",
-        "button_label": "Ver todos los libros",
-        "collection": "libreria-online",
-        "books_limit": 18
-      }
-    },
-    "lectopolis_nuevos_leidos": {
-      "type": "lectopolis-nuevos-leidos",
-      "settings": {}
-    },
-    "lectopolis_libreras": {
-      "type": "lectopolis-libreras",
       "settings": {}
     }
   },
