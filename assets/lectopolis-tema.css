@@ -36,8 +36,9 @@ body.lp-store :is(.lp-site-header, .lp-footer) { padding-inline: var(--lt-edge);
 /* ---------- Estantería ---------- */
 .lt-shelf { overflow: hidden; background: var(--lp-sky); color: var(--lp-ink); font: 19px/1.5 var(--font-body-family); }
 .lt-shelf__intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; padding-top: clamp(28px, 3.4vw, 52px); }
-.lt-shelf h1 { max-width: 12ch; font: 700 clamp(44px, 6.2vw, 92px)/.95 var(--font-heading-family); letter-spacing: -.02em; text-wrap: balance; }
-.lt-shelf__side { display: grid; gap: 20px; justify-items: start; max-width: 46ch; }
+.lt-shelf h1 { max-width: 12ch; font: 700 clamp(min(var(--lt-title-m) * 1px, var(--lt-title) * 1px), var(--lt-title) / 15 * 1vw, var(--lt-title) * 1px)/.95 var(--font-heading-family); letter-spacing: -.02em; text-wrap: balance; }
+.lt-shelf__side { display: grid; gap: 20px; justify-items: start; max-width: 46ch; font-size: calc(var(--lt-text) * 1px); }
+.lt-shelf__side .lt-button { font-size: calc(var(--lt-btn) * 1px); }
 .lt-shelf__stage { --k: 1; --tall: clamp(250px, min(25vw, 36vh), 350px); display: block; margin-top: 12px; }
 .lt-shelf__row { display: flex; align-items: flex-end; gap: 5px; height: calc(var(--tall) + 44px); margin: 0; padding: 0 var(--lt-edge); overflow: auto hidden; list-style: none; scrollbar-width: none; overscroll-behavior-x: contain; }
 .lt-shelf__row::-webkit-scrollbar { display: none; }
@@ -48,7 +49,7 @@ body.lp-store :is(.lp-site-header, .lp-footer) { padding-inline: var(--lt-edge);
 .lt-book__box { position: relative; display: block; width: var(--sw); height: 100%; transform-origin: right center; transform-style: preserve-3d; transition: transform .75s var(--lt-ease); }
 .lt-book__spine, .lt-book__cover { position: absolute; top: 0; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .lt-book__spine { left: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 16px 0; border-radius: 3px 3px 1px 1px; background: linear-gradient(90deg, #0003, #fff3 22%, transparent 48%, #0003) var(--cloth); color: var(--on, #fff); writing-mode: vertical-rl; transform: rotate(180deg); }
-.lt-book__title { flex: 1; min-height: 0; overflow: hidden; font: 700 17px/1.15 var(--font-heading-family); text-overflow: ellipsis; white-space: nowrap; }
+.lt-book__title { flex: 1; min-height: 0; overflow: hidden; font: 700 calc(var(--lt-spine) * 1px)/1.15 var(--font-heading-family); text-overflow: ellipsis; white-space: nowrap; }
 .lt-book__mark { flex: none; font: 500 12px/1 var(--font-body-family); }
 .lt-book__cover { left: 100%; width: var(--cw); overflow: hidden; border-radius: 0 5px 5px 0; background: var(--cloth); transform: rotateY(90deg); transform-origin: left center; }
 .lt-book__cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0003, #fff4 3%, transparent 7%); }
@@ -81,9 +82,9 @@ body.lp-store :is(.lp-site-header, .lp-footer) { padding-inline: var(--lt-edge);
 .lt-duo__panel--new { border-radius: 8px 2px 2px 8px; background: var(--lp-blue); box-shadow: inset -12px 0 0 #0002; }
 .lt-duo__panel--used { border-radius: 2px 8px 8px 2px; background: var(--lt-wine); box-shadow: inset 12px 0 0 #0002; }
 .lt-duo__copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; flex: none; width: 250px; max-width: 100%; }
-.lt-duo__title { font: 700 clamp(36px, 3.6vw, 54px)/1 var(--font-heading-family); }
-.lt-duo__text { max-width: 19ch; margin-top: 14px; }
-.lt-duo__go { margin-top: auto; padding-bottom: 4px; background: linear-gradient(var(--lp-cyan), var(--lp-cyan)) 0 100% / 100% 3px no-repeat; font-weight: 700; transition: background-size .5s var(--lt-ease); }
+.lt-duo__title { font: 700 clamp(min(var(--lt-title-m) * 1px, var(--lt-title) * 1px), var(--lt-title) / 15 * 1vw, var(--lt-title) * 1px)/1 var(--font-heading-family); }
+.lt-duo__text { max-width: 19ch; margin-top: 14px; font-size: calc(var(--lt-text) * 1px); }
+.lt-duo__go { margin-top: auto; padding-bottom: 4px; background: linear-gradient(var(--lp-cyan), var(--lp-cyan)) 0 100% / 100% 3px no-repeat; font-size: calc(var(--lt-link) * 1px); font-weight: 700; transition: background-size .5s var(--lt-ease); }
 .lt-fan { position: absolute; right: 11%; bottom: -34px; width: 170px; height: 270px; }
 .lt-fan img { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; max-height: 280px; border-radius: 2px 5px 5px 2px; object-fit: contain; object-position: bottom; transform-origin: 50% 120%; transition: transform .7s var(--lt-ease); }
 .lt-fan img:nth-child(1) { transform: rotate(-9deg) translateX(-34px); }
@@ -229,13 +230,14 @@ body.lp-store .lp-book-page .product__description, body.lp-store .lectopolis-pro
   body.lp-store .lp-navigation, body.lp-store .lp-navigation > a, body.lp-store .lp-categories summary { font-size: 15px; }
   body.lp-store .lp-announcement { font-size: 12.5px; }
   .lt-shelf, .lt-ask { font-size: 18px; }
+  .lt-shelf__side { font-size: calc(var(--lt-text-m) * 1px); }
   .lt-shelf__stage { --k: .88; --tall: 252px; }
   .lt-shelf__side .lt-button { display: none; }
   .lt-label { flex-wrap: wrap; width: calc(100% - 32px); margin-inline: 16px; padding: 14px; transform: none; }
   .lt-label__title { flex: 1 0 100%; }
   .lt-label a { margin-left: auto; }
   .lt-duo__copy { width: 100%; }
-  .lt-duo__text { max-width: 24ch; }
+  .lt-duo__text { max-width: 24ch; font-size: calc(var(--lt-text-m) * 1px); }
   .lt-duo__go { max-width: 45%; }
   .lt-fan { right: 10%; width: 118px; height: 180px; bottom: -20px; }
   .lt-fan img { max-height: 186px; }

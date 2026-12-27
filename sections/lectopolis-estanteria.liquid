@@ -17,7 +17,7 @@
   assign spines = '54,44,60,48,52,42,58,46' | split: ','
   assign cloths = 'azul,hueso,negro,guinda,cielo,tinta,cinta' | split: ','
 -%}
-<section class="lt-shelf" aria-labelledby="ShelfTitle-{{ section.id }}">
+<section class="lt-shelf" style="--lt-title:{{ section.settings.title_size }};--lt-title-m:{{ section.settings.title_size_mobile }};--lt-text:{{ section.settings.text_size }};--lt-text-m:{{ section.settings.text_size_mobile }};--lt-spine:{{ section.settings.spine_size }};--lt-btn:{{ section.settings.button_size }}" aria-labelledby="ShelfTitle-{{ section.id }}">
   <div class="lt-wrap lt-shelf__intro">
     <h1 id="ShelfTitle-{{ section.id }}">{{ section.settings.title | escape }}</h1>
     <div class="lt-shelf__side">
@@ -78,7 +78,15 @@
     { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "Ver todos los libros" },
     { "type": "product_list", "id": "books", "label": "Libros elegidos", "limit": 18, "info": "Van primero. Solo se muestran los que tienen existencias." },
     { "type": "collection", "id": "collection", "label": "Colección para completar la estantería" },
-    { "type": "range", "id": "books_limit", "label": "Cantidad de libros", "min": 6, "max": 18, "step": 1, "default": 18 }
+    { "type": "range", "id": "books_limit", "label": "Cantidad de libros", "min": 6, "max": 18, "step": 1, "default": 18 },
+    { "type": "header", "content": "Tamaño de letra en computador", "info": "En pantallas medianas el título se reduce de forma proporcional." },
+    { "type": "range", "id": "title_size", "label": "Título", "min": 40, "max": 130, "step": 2, "unit": "px", "default": 92 },
+    { "type": "range", "id": "text_size", "label": "Texto", "min": 14, "max": 32, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "spine_size", "label": "Títulos en los lomos", "min": 13, "max": 24, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "button_size", "label": "Botón", "min": 14, "max": 26, "step": 1, "unit": "px", "default": 17 },
+    { "type": "header", "content": "Tamaño de letra en celular" },
+    { "type": "range", "id": "title_size_mobile", "label": "Título", "min": 28, "max": 72, "step": 1, "unit": "px", "default": 44 },
+    { "type": "range", "id": "text_size_mobile", "label": "Texto", "min": 14, "max": 26, "step": 1, "unit": "px", "default": 18 }
   ],
   "presets": [{ "name": "Lectópolis · Estantería" }]
 }

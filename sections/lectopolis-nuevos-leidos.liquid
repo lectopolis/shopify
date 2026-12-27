@@ -13,7 +13,7 @@
   endif
   assign used_message = 'Hola, quisiera saber qué libros leídos tienen disponibles.' | url_encode
 -%}
-<section class="lt-wrap lt-duo" aria-label="Libros nuevos y libros leídos">
+<section class="lt-wrap lt-duo" style="--lt-title:{{ section.settings.title_size }};--lt-title-m:{{ section.settings.title_size_mobile }};--lt-text:{{ section.settings.text_size }};--lt-text-m:{{ section.settings.text_size_mobile }};--lt-link:{{ section.settings.link_size }}" aria-label="Libros nuevos y libros leídos">
   <a class="lt-duo__panel lt-duo__panel--new" href="{{ new_url }}">
     <span class="lt-duo__copy">
       <span class="lt-duo__title" role="heading" aria-level="2">{{ section.settings.new_title | escape }}</span>
@@ -63,7 +63,14 @@
     { "type": "text", "id": "used_title", "label": "Título", "default": "Libros leídos" },
     { "type": "textarea", "id": "used_text", "label": "Texto", "default": "Ya tuvieron una vida. Les falta la que les des tú." },
     { "type": "text", "id": "used_label", "label": "Texto del enlace", "default": "Ver los libros leídos" },
-    { "type": "collection", "id": "used_collection", "label": "Colección", "info": "Sin colección, el panel abre WhatsApp para preguntar por los libros leídos." }
+    { "type": "collection", "id": "used_collection", "label": "Colección", "info": "Sin colección, el panel abre WhatsApp para preguntar por los libros leídos." },
+    { "type": "header", "content": "Tamaño de letra en computador", "info": "En pantallas medianas el título se reduce de forma proporcional." },
+    { "type": "range", "id": "title_size", "label": "Títulos", "min": 30, "max": 72, "step": 2, "unit": "px", "default": 54 },
+    { "type": "range", "id": "text_size", "label": "Textos", "min": 14, "max": 30, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "link_size", "label": "Enlaces", "min": 14, "max": 26, "step": 1, "unit": "px", "default": 19 },
+    { "type": "header", "content": "Tamaño de letra en celular" },
+    { "type": "range", "id": "title_size_mobile", "label": "Títulos", "min": 24, "max": 56, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "text_size_mobile", "label": "Textos", "min": 14, "max": 26, "step": 1, "unit": "px", "default": 19 }
   ],
   "presets": [{ "name": "Nuevos y leídos" }]
 }

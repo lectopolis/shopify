@@ -105,4 +105,5 @@ Correcciones: portada principal con `fetchpriority="high"`; ventana de zoom fuer
 - **Las libreras** (`sections/lectopolis-libreras.liquid`): frase para completar que busca en el catálogo o arma el mensaje de WhatsApp. Admite dos bloques "Librera" con foto, nombre, presentación y libro recomendado; sin bloques no se muestra nada de eso.
 - **Estilos e interacciones:** `assets/lectopolis-tema.css` (se carga al final) y `assets/lectopolis-tema.js`: tapas que se abren, portada que viaja a la ficha (View Transitions), vuelo al carrito, inclinación de la portada y barra de compra en móvil. Con movimiento reducido se desactivan.
 - **Tipografía:** Alegreya y Alegreya Sans, de la biblioteca de Shopify; se cambian en Configuración del tema.
-- El Hero libro queda desactivado en el inicio y se puede volver a activar en el editor.
+- El inicio usa el Hero libro; la Estantería está disponible en "Agregar sección".
+- Estantería, Nuevos y leídos y Las libreras tienen controles de tamaño de letra para computador y celular.

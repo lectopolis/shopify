@@ -55,6 +55,7 @@
   data-duration="{{ section.settings.duration | times: 100 }}"
   style="--lp-flip-ratio:{{ first_ratio }};--lp-flip-ratio-mobile:{{ mobile_ratio }};--lp-flip-duration:{{ section.settings.duration | times: 100 }}ms"
 >
+  <h1 class="lp-sr-only">Librería Lectópolis: libros nuevos y leídos en Colombia</h1>
   <div class="lp-flip__book" data-lp-flip-book>
     {%- if slide_count > 0 -%}
       {%- assign index = 0 -%}
